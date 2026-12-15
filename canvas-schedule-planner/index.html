@@ -150,7 +150,7 @@
   <a class="btn" href="https://quinnsnell.github.io/CanvasSchedulePlugin/">Open the planner</a>
   <p class="links"><a href="https://github.com/quinnsnell/CanvasSchedulePlugin">Planner on GitHub</a><a href="https://github.com/quinnsnell/CanvasSchedulePlugin/blob/main/INSTALL.md">Run your own copy</a></p>
 </header>
-<nav class="toc" aria-label="Steps"><p>Four steps, about fifteen minutes</p><ol><li><a href="#token">Get a Canvas token</a></li><li><a href="#connect">Connect your course</a></li><li><a href="#plan">Plan the semester</a></li><li><a href="#publish">Publish for students</a></li><li class="plain"><a href="#undo">Undo and redo</a></li><li class="plain"><a href="#data">Your data and other computers</a></li><li class="plain"><a href="#limits">Known limits</a></li><li class="plain"><a href="#help">If something goes wrong</a></li></ol></nav>
+<nav class="toc" aria-label="Steps"><p>Nothing to install. About ten minutes.</p><ol><li><a href="#token">Get a Canvas token</a></li><li><a href="#connect">Connect your course</a></li><li><a href="#plan">Plan the semester</a></li><li><a href="#publish">Publish for students</a></li><li class="plain"><a href="#undo">Undo and redo</a></li><li class="plain"><a href="#data">Your data and other computers</a></li><li class="plain"><a href="#limits">Known limits</a></li><li class="plain"><a href="#help">If something goes wrong</a></li></ol></nav>
 <main>
 <figure><img src="planner.png" alt="The planner: one row per class meeting, a note being edited on January 4, and the semester calendar in the sidebar." width="1040" height="992"><figcaption>The planner, with a note being written on the first day of class.</figcaption></figure>
 
@@ -166,24 +166,24 @@
 <section id="token"><h2><span class="num">1</span>Get a Canvas token</h2>
 <div class="note warn"><strong>Treat the token like a password.</strong> It can do anything you can do in Canvas, in every course you teach. Never paste it into an email or a chat. If it leaks, delete it in Canvas and make a new one.</div>
 <ol>
-<li>In Canvas, click <strong>Account</strong> (your picture, top left), then <strong>Settings</strong>.</li>
+<li>In Canvas, click <strong>Account</strong> (your picture, top left), then <strong>Settings</strong>. The planner also has a <strong>Make a token in Canvas</strong> link that opens this page for you.</li>
 <li>Scroll to <strong>Approved Integrations</strong> and click <strong>+ New Access Token</strong>.</li>
 <li>For <strong>Purpose</strong>, type <code>Schedule Planner</code>. Set <strong>Expires</strong> to the end of the semester.</li>
 <li>Click <strong>Generate Token</strong> and copy it. Canvas shows it only once.</li>
 </ol>
 <p>If you don't see <strong>+ New Access Token</strong>, your school has turned off personal tokens. Ask your Canvas administrator.</p>
-<p>The planner keeps the token in this browser on this computer. It sends the token only with requests to your Canvas site, through a small relay that Canvas requires for web pages (a CORS proxy). Use the planner on a computer you trust, and delete the token in Canvas when you stop using it.</p>
 </section>
 
 <section id="connect"><h2><span class="num">2</span>Connect your course</h2>
 <ol>
-<li><a href="https://quinnsnell.github.io/CanvasSchedulePlugin/">Open the planner</a> and click <strong>Course setup</strong> (the gear).</li>
-<li>Enter the <strong>course title</strong>, the <strong>semester start</strong> and <strong>end</strong>, and the <strong>days you teach</strong>. Click <strong>Apply</strong>. The grid fills in, one row per class.</li>
-<li>Under <strong>Canvas connection</strong>, enter your Canvas address, such as <code>https://yourschool.instructure.com</code>, and paste your token. Leave <strong>CORS proxy URL</strong> as it is.</li>
-<li>Click <strong>Connect</strong>, choose your course from the list, and click <strong>Refresh</strong>.</li>
+<li><a href="https://quinnsnell.github.io/CanvasSchedulePlugin/">Open the planner</a> and click <strong>Course setup</strong>.</li>
+<li>In <strong>Canvas address</strong>, paste the address of any page in your course, such as its home page. Paste your token, and click <strong>Connect</strong>.</li>
+<li>The planner opens that course and brings in its assignments, quizzes and modules. Canvas fills in the title and semester dates. Choose the <strong>days you teach</strong> and click <strong>Apply</strong>.</li>
 </ol>
-<p>Assignments and quizzes land on the day they are due. One due on a day you don't teach gets its own amber row. One with no due date waits under <strong>Unscheduled</strong> in the sidebar.</p>
-<p>Each browser tab remembers its own course, so you can keep two courses open side by side.</p>
+<p>If you typed just your school's Canvas address instead of a course page, pick the course from the list that appears. Assignments land on the day they are due. One due on a day you don't teach gets its own amber row; one with no due date waits under <strong>Unscheduled</strong> in the sidebar.</p>
+<h3>Where your token goes</h3>
+<p>The planner keeps the token in this browser on this computer. Canvas doesn't accept requests straight from web pages, so the planner sends them through a small relay that Quinn runs on Cloudflare. The relay only talks to Canvas sites and doesn't keep your token. Use the planner on a computer you trust, and delete the token in Canvas when you stop using it. Schools can also <a href="https://github.com/quinnsnell/CanvasSchedulePlugin/blob/main/INSTALL.md">run their own copy</a>.</p>
+<p>The relay accepts Canvas addresses ending in <code>instructure.com</code>. If yours is different, such as <code>canvas.yourschool.edu</code>, <a href="mailto:snell@cs.byu.edu">email Quinn</a> to have it added.</p>
 </section>
 
 <section id="plan"><h2><span class="num">3</span>Plan the semester</h2>
@@ -238,9 +238,11 @@
 <table>
 <thead><tr><th>What you see</th><th>What to do</th></tr></thead>
 <tbody>
-<tr><td><strong>Could not connect</strong> or <code>Canvas 401</code></td><td>The token is wrong, expired or deleted. Make a new one (<a href="#token">step 1</a>). Check the Canvas address starts with <code>https://</code> and has nothing after the domain.</td></tr>
-<tr><td><code>Canvas 403</code></td><td>You aren't a teacher in that course, or Canvas is limiting requests. Wait a minute and try again.</td></tr>
-<tr><td><code>Canvas 406</code></td><td>Your school's firewall turned the request away. <a href="mailto:snell@cs.byu.edu">Email Quinn</a> with your Canvas address.</td></tr>
+<tr><td>"Canvas did not accept the token"</td><td>The token is mistyped, expired or deleted. Make a new one (<a href="#token">step 1</a>) and paste it again.</td></tr>
+<tr><td>"Could not reach Canvas"</td><td>Check the Canvas address and your internet connection.</td></tr>
+<tr><td>"This Canvas address is not on the planner's list"</td><td>Your Canvas address doesn't end in <code>instructure.com</code>. <a href="mailto:snell@cs.byu.edu">Email Quinn</a> to add it.</td></tr>
+<tr><td>"Canvas refused the request"</td><td>Check that you are a teacher in the course. If Canvas says it is limiting requests, wait a minute.</td></tr>
+<tr><td>"Your school's firewall turned the request away"</td><td><a href="mailto:snell@cs.byu.edu">Email Quinn</a> with your Canvas address.</td></tr>
 <tr><td>A drag didn't change Canvas</td><td>Read the red message for Canvas's reason. Drag the card back or use Undo.</td></tr>
 <tr><td>An assignment is missing</td><td>Click <strong>Refresh from Canvas</strong>. Assignments without a due date are under <strong>Unscheduled</strong>.</td></tr>
 <tr><td><strong>Assignment</strong> does nothing</td><td>Your browser blocked the pop-up. Allow pop-ups for <code>quinnsnell.github.io</code>.</td></tr>
